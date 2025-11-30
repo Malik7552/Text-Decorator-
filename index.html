@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fancy Text Decorator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a18cd1 100%);
+    min-height: 100vh;
+    margin: 0;
+  }
+  h1.site-name {
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+  h2 {
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+  input, button, textarea {
+    padding: 10px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+  }
+  input, textarea {
+    width: 80%;
+  }
+  button {
+    background-color: #fff;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #333;
+    color: #fff;
+  }
+  textarea {
+    height: 120px;
+  }
+  .decorations {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .decorations button {
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+  }
+  .decorations button:hover {
+    transform: scale(1.1);
+    background-color: #fff;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="site-name">FancyText</h1>
+<h2>Fancy Text Generator</h2>
+
+<input type="text" id="inputWord" placeholder="Type your text here">
+<button onclick="generateOptions()">Show Decorations</button>
+
+<h2>Choose your style:</h2>
+<div class="decorations" id="decorOptions"></div>
+
+<textarea id="outputWord" readonly placeholder="Your decorated text will appear here"></textarea>
+<br>
+<button onclick="copyText()">Copy</button>
+
+<script>
+// أكثر من 50 زخرفة مختلفة + تعديل للنقطة
+const decorationStyles = [
+    (c)=>c==='.'?'●':''+c+'̷', 
+    (c)=>c==='.'?'◉':' '+c+'—', 
+    (c)=>c==='.'?'✪':'✦'+c+'✧', 
+    (c)=>c==='.'?'★':' '+c+'★', 
+    (c)=>c==='.'?'✶':' '+c+'~',
+    (c)=>c==='.'?'✹':'★'+c+'★', 
+    (c)=>c==='.'?'✧':'✧'+c+'✦', 
+    (c)=>c==='.'?'❂':' '+c+'❂', 
+    (c)=>c==='.'?'✪':' '+c+'✪', 
+    (c)=>c==='.'?'✿':' '+c+'✿',
+    (c)=>c==='.'?'❁':'❁'+c+'❁', 
+    (c)=>c==='.'?'☯':' '+c+'☯', 
+    (c)=>c==='.'?'☾':' '+c+'☾', 
+    (c)=>c==='.'?'☀':'☀'+c+'☀', 
+    (c)=>c==='.'?'✺':' '+c+'✺',
+    (c)=>c==='.'?'✵':' '+c+'✵', 
+    (c)=>c==='.'?'❃':'❃'+c+'❃', 
+    (c)=>c==='.'?'✽':' '+c+'✽', 
+    (c)=>c==='.'?'✻':' '+c+'✻', 
+    (c)=>c==='.'?'✧':'✧'+c+'✧',
+    (c)=>c==='.'?'✹':' '+c+'✹', 
+    (c)=>c==='.'?'✺':'✺'+c+'✺', 
+    (c)=>c==='.'?'✼':' '+c+'✼', 
+    (c)=>c==='.'?'✷':' '+c+'✷', 
+    (c)=>c==='.'?'❉':'❉'+c+'❉',
+
+    // إضافات جديدة
+    (c)=>c==='.'?'❀':'❀'+c+'❀',
+    (c)=>c==='.'?'🌸':'🌸'+c+'🌸',
+    (c)=>c==='.'?'🄼':'🄼'+c+'🄼',
+    (c)=>c==='.'?'🅜':'🅜'+c+'🅜',
+    (c)=>c==='.'?'₥':'₥'+c+'₥',
+    (c)=>c==='.'?'Ⱡ':'Ⱡ'+c+'Ⱡ',
+    (c)=>c==='.'?'⨀':'⨀'+c+'⨀',
+    (c)=>c==='.'?'⍟':'⍟'+c+'⍟',
+    (c)=>c==='.'?'☘':'☘'+c+'☘',
+    (c)=>c==='.'?'★':'★'+c+'★',
+    (c)=>c==='.'?'✦':'✦'+c+'✦',
+    (c)=>c==='.'?'✧':'✧'+c+'✧',
+    (c)=>c==='.'?'☯':'☯'+c+'☯',
+    (c)=>c==='.'?'☾':'☾'+c+'☾',
+    (c)=>c==='.'?'☀':'☀'+c+'☀',
+    (c)=>c==='.'?'✺':'✺'+c+'✺',
+    (c)=>c==='.'?'❃':'❃'+c+'❃',
+    (c)=>c==='.'?'✽':'✽'+c+'✽',
+    (c)=>c==='.'?'✻':'✻'+c+'✻',
+    (c)=>c==='.'?'✹':'✹'+c+'✹',
+    (c)=>c==='.'?'✷':'✷'+c+'✷',
+    (c)=>c==='.'?'❉':'❉'+c+'❉'
+];
+
+function decorateText(text, styleFunc) {
+    let decorated = '';
+    for (let char of text) {
+        decorated += styleFunc(char);
+    }
+    return decorated;
+}
+
+function generateOptions() {
+    const input = document.getElementById('inputWord').value.trim();
+    if(input === '') {
+        alert("Please enter text first!");
+        return;
+    }
+
+    const container = document.getElementById('decorOptions');
+    container.innerHTML = ''; // clear old options
+
+    decorationStyles.forEach((func) => {
+        const btn = document.createElement('button');
+        btn.innerText = decorateText(input, func);
+        btn.onclick = () => {
+            document.getElementById('outputWord').value = btn.innerText;
+        };
+        container.appendChild(btn);
+    });
+}
+
+function copyText() {
+    const output = document.getElementById('outputWord');
+    if(output.value.trim() === '') {
+        alert("No text to copy!");
+        return;
+    }
+    output.select();
+    output.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+    alert('Copied to clipboard!');
+}
+</script>
+
+</body>
+</html>
